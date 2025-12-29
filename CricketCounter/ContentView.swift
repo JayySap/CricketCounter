@@ -1,24 +1,15 @@
-//
-//  ContentView.swift
-//  CricketCounter
-//
-//  Created by Jayant Sapra on 2025-06-17.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var counterModel = CricketCounterModel()
+    @StateObject private var settingsModel = SettingsModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            MainCounterView()
+                .environmentObject(counterModel)
+                .environmentObject(settingsModel)
         }
-        .padding()
+        .navigationViewStyle(.stack)
     }
-}
-
-#Preview {
-    ContentView()
 }
